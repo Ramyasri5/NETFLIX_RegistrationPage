@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        body{
+            background-image:url("./images/bg.jpg");
+            background-size:cover;
+            height:100vh;
+        }
+        .shade{
+            background-color:rgba(0,0,0,0.8);
+            background-size:cover;
+            height:100vh;
+        }
+        .brand-title{
+            color:red;
+            font-size:50px;
+            font-weight:bold;
+            font-style:monospace;
+            text-shadow:0 0 0 white;
+        }
+        .section-title{
+            padding-top:50px;
+            color:white;
+            font-weight:bold;
+            font-style:Arial;
+            font-size:55px;
+        }
+        .section-subtitle{
+            color:white;
+            font-size:18px;
+        }
+        .main-title{
+            color:white;
+            font-size:25px;
+            margin-top:15px;
+        }
+        input.form-control::placeholder {
+            color: white;
+            opacity: 1;
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!---react libraries-->
+    <script src="../node_modules/react/umd/react.development.js"></script>
+    <script src="../node_modules/react-dom/umd/react-dom.development.js"></script>
+    <script src="../node_modules/@babel/standalone/babel.js"></script>
+    <!----Bootstarp libraries-->
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../node_modules/bootstrap/dist/css/bootstrap.css">
+    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+
+    <script type="text/babel">
+
+        //--componnets-//
+        function NetflixIndex()
+        {
+            return(
+                <div className="shade">
+                    <NetflixHeader/>
+                    <NetflixSection/>
+                </div>
+
+            )
+        }
+
+        function NetflixHeader()
+        {
+            return(
+                <header className="d-flex justify-content-between align-items-center">
+                        <div className="brand-title p-4">NETFLIX</div>
+                        <div className="d-flex align-items-center">
+                        <div className="input-group p-4">
+                            <span className="bi bi-translate input-group-text"></span>
+                            <select className="form-select-lg">
+                                <option>Language</option>
+                                <option>English</option>
+                                <option>తెలుగు</option>
+                                <option>हिन्दी</option>
+                            </select>
+                            <div>
+                                <button className="btn btn-danger btn-lg ms-1" data-bs-toggle="modal" data-bs-target="#login">sign up</button>
+                                <div className="modal" id="login">
+                                    <div className="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h3><span className="bi bi-person-fill"></span>User Registration</h3>
+                                                <button className="btn btn-close" data-bs-dismiss="modal"></button>
+                                            </div>
+                                            <div className="modal-body">
+                                                <dl>
+                                                    <dt>Username</dt>
+                                                    <dd><input type="text" className="form-control" /></dd>
+                                                    <dt>password</dt>
+                                                    <dd><input type="password" className="form-control" /></dd>
+                                                </dl>
+                                            </div>
+                                            <div className="modal-footer d-flex justify-content-center  align-items-center">
+                                                <button className="btn btn-danger btn-lg" style={{width:"100vh"}}>Log In</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                </header>
+            )
+        }
+
+        function NetflixSection()
+        {
+            return(
+                <section className="text-center">
+                    <p className="section-title">Unlimited movies,<br/>TV shows and<br/>more</p>
+                    <span className="section-subtitle">Starts at ₹149. Cancel at any time.</span>
+                    <NetflixMain/>
+                </section>
+            )
+        }
+
+        function NetflixMain()
+        {
+            return(
+                <main>
+                    <div className="main-title">Ready to watch? Enter your email to create or restart your membership.</div>
+                    <div className="d-flex justify-content-center align-items-center pt-4">
+                    <div className="input-group input-group-lg" style={{ maxWidth: "500px" }}>
+                         <input type="email" placeholder="enter your email" className="form-control bg-black" style={{maxWidth:"500px"}} />
+                        <button className="btn btn-danger ms-1">Get Started<span className="bi bi-chevron-right"></span></button>
+                    </div>
+                    </div>
+                </main>
+            )
+        }
+
+        const root=ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<NetflixIndex/>);
+    </script>
+</head>
+<body>
+    <noscript>Please enable JS</noscript>
+    <div id="root">
+    </div>
+</body>
+</html>
